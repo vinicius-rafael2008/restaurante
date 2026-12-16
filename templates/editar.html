@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar Prato - Athén Tupir{% endblock %}
+
+{% block conteudo %}
+    <h1>Editar: {{ prato['nome'] }}</h1>
+
+    <form method="POST" class="formulario">
+        <div class="campo">
+            <label for="nome">Nome do Prato:</label>
+            <input type="text" id="nome" name="nome" value="{{ prato['nome'] }}" required>
+        </div>
+
+        <div class="campo-duplo">
+            <div class="campo">
+                <label for="categoria">Categoria:</label>
+                <select id="categoria" name="categoria">
+                    <option value="Lanches" {%¨if prato['categoria'] == 'Lanches' %}selected{% endif %}>Lanches</option>
+                    <option value="Pizzas" {%¨if prato['categoria'] == 'Pizzas' %}selected{% endif %}>Pizzas</option>
+                    <option value="Pratos Executivos" {%¨if prato['categoria'] == 'Pratos Executivos' %}selected{% endif %}>Pratos Executivos</option>
+                    <option value="Bebidas" {%¨if prato['categoria'] == 'Bebidas' %}selected{% endif %}>Bebidas</option>
+                    <option value="Sobremesas" {%¨if prato['categoria'] == 'Sobremesas' %}selected{% endif %}>Sobremesas</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="preco">Preço (R$):</label>
+                <input type="number" id="preco" name="preco" step="0.01" min="1" value="{{ prato['preco'] }}" required>
+            </div>
+        </div>
+        <div class="campo">
+            <label for="preco">preço (R$):</label>
+            <input type="number"id="preco"name="preço" step="0.01" min="1"value="{{prato['preco']}}"required>
+        </div>
+        <div>
+
+        </div class="campo">
+        <label for="imagem_url">Link da foto (URL da internet):</label>
+        <input type="url"id="imagem_url"name="imagem_url"value="{{prato['imagem_url'] or ''}} ">
+        <div>
+
+        </div class="campo">
+        <label for="descricao">descricao / ingredientes:</label>
+        <textarea id="descricao"name="descricao" rows="3" required>{{ prato['descricao'] }}</textarea>
+        <div>
+
+        </div class="campo-checkbox">
+        <input type="checkbox"id="disponivel"name="disponivel"{% if prato['disponivel']== 1 %}checked{% endif %} ><label for="disponivel">prato disponivel para pedidos (desmarque se estiver esgotado)</label>
+        <div>
+
+        </div class="botoes">
+                <button type="submit"class="btn-salvar">Salvar Alteraçoes</button>
+                <a href="/"class="btn-salvar">Cancelar</a>
+                <div>
+           </form>
+           {% endblock %}

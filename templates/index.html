@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cardapio -sabor & Brasa {% enblock %}
+
+{% block conteudo %}
+
+<header class="hero">
+    <H1>nosso Cardapio</H1>
+    <p>ingredientes selecionados, preparo artesanal e pedido direto da mesa.</p>
+</header>
+
+<div class="filtos=categoria">
+    <a href="/" class="chip {% if not categoria_ativa %}ativo{% endif %}">todos</a>
+<a href="/?categoria=Lanches"class="chip {% if categoria_ativa == 'lanches'% ativo{% endif %}}">Lanches</a>
+<a href="/?categoria=Pizzas"class="chip {% if categoria_ativa == 'pizzas'%}ativo{% endif %}">pizzas</a>
+<a href="/?categoria=pratos_Executivos "class="chip {% if categoria_ativa =='pratos_Executivos'%}ativo{% endif &}">pratos_Executivos</a>
+<a href="/categoria=bebidas"class="chip {% if categoria_ativa == 'bebidas'% ativo{% endif %}}">Bebidas</a>
+<a href="/?categoria=sobremesas"class="chip {% if categoria_ativa == 'sobremesas'%}ativo{% endif %}">sobremesas</a>
+
+</div>
+
+
+<form method="GET"action="/" class="barra-busca">
+        <input type="text"name="q"value="{{termo}}" placeholder="Buscar prato ou ingredientes (ex: bacon, chocolate), suco..." >
+        <button type="submit">Pesquisar</button>
+        {% if termo or categoria_ativa %}
+            <a href="/" class="btn-limpar">Limpar</a>
+            {% endif %}
+</form>
+<div class="grade-pratos">
+    {% for p in pratos &}
+    <article class="card-prato {% if p['disponivel'] == 0% esgotado{% endif % }}">
+        <div class="card-imagem">
+            <img src="{{ p['imagem_url']}}" alt="{{ p['nome'] }}">
+            <span class="badge-categoria">{{ p['categoria'] }}</span>
+            {% if p['disponivel'] == 0 %}
+                <span class="badge-esgotado">Esgotado</span>
+                {% endif %}
+        </div>
+        <div class="card-corpo">
+                    <h2>{{ p['nome'] }}</h2>
+                    <p class="descricao">{{ p['descricao'] }}</p>
+
+                    <div class="card-rodape">
+                        <span class="preco">R$ {{ "%.2f|format(p['preco']) }}</span>
+
+                        {% if p['disponivel'] == 1 %}
+                            <a href="/pedidos?prato_id{{ p['id'] }}" class="btn-pedir">
+                                Pedir
+                            </a>
+                        {% else %}
+                            <span class="indisponivel-texto">Indisponivel</span>
+                        {% endif %}
+                    </div>
+                    <div class="admin-acoes">
+                        <a href="/editar/{{ p['id'] }}" class="btn-editar">Editar</a>
+                        <a href="/excluir/{{ p['id'] }}" class="btn-escluir" onclick="return confirm('Remover {{ p['nome'] }} do cardápio')">Escluir</a>
+                    </div>
+                </div>
+         </article>
+         {% else %}
+            <p class="vazio">Nenhum prato encontrado para essa busca.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+    </article>
+
+</div>

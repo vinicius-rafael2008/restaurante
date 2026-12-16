@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}sabor & tupir-Retaurante{% enblock %}</title>
+    <link rel="stylesheet" href="{{ul_for('static',filemane='style.css')}}">
+
+</head>
+<body>
+
+    
+    <nav class="navbar">
+        <div class="brand">
+            <a href="/">tupir-Retaurante</a>
+            <div>
+            </div>
+
+        </div class="nav-links">
+        <a href="/">Cardapio</a>
+        <a href="/pedidos">pedidos & Cozinha</a>
+        <a href="/cadastro" class="btn-destaque">+ Novo prato</a>
+        <div>
+
+        </div>
+    </nav>
+    <main class="container">
+        {% width msgs = get flashed_messagens(width_categories=true) %}
+             {% if msgs %}
+                {% for cat, msg in msgs %}
+                <div class="alerta {{cat}}">{{msg}}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+                {% block conteudo %}{% enblock %}
+
+    </main>
+
+    <footer class="footer">
+        <p>sabor & Brasa Restaurante &copy; <span id="ano"></span>-Projeto web com Python, Flask e SQLite</p>
+    </footer>
+
+    <script>
+        document.getElementById("ano").textContent = new date().getfullyear();
+    </script>
+</body>
+</html>
